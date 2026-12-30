@@ -35,15 +35,19 @@ function ask(i){
  });
 }
 ask(0);
-const modal=$('#reader'),poster=$('.poster img');let pi=0;
+const modal=$('#reader'),poster=$('.spread img');let pi=0;
 function read(i){
- pi=(i+11)%11;const path='art/poster'+String(pi).padStart(2,'0')+'.webp';
- $('.letter').innerHTML=pi?$('#p'+pi).innerHTML:'<div class="dateline">陕西仙剑后援会 · 2026</div><h3 id="pn">年度十大人物</h3><div class="motto">总海报</div><p>花姐、紫炎、龙叔、吐槽问、饭总、兰兰、欺霜、烛影、刘少、天河。</p><p>向后翻，读每个人的颁奖词。点海报可以看大图。</p>';
- poster.src=path;poster.alt=$('#pn').textContent+' · 海报';$('.poster a').href=path;$('.pager a').href=path;$('.pager a').download='陕仙2026-'+$('#pn').textContent+'.webp';
+ pi=(i+11)%11;const no=String(pi).padStart(2,'0');
+ const path=pi?$('#honor-'+no+' img').src:'art/poster00.webp';
+ $('#pn').textContent=pi?$('#who-'+no).textContent:'年度十大人物';
+ poster.src=path;poster.alt=$('#pn').textContent+' · 海报';
+ $('.pager a').href=pi?'#honor-'+no:'#roll';
+ $('.pager a').textContent=pi?'读颁奖词':'人物目录';
  if(!modal.open){modal.showModal();document.body.classList.add('reading')}
- $('.spread').scrollTop=$('.letter').scrollTop=0;
+ $('.spread').scrollTop=0;
 }
 $$('[data-id]').forEach(b=>b.onclick=()=>read(+b.dataset.id));
+$('.pager a').onclick=()=>modal.close();
 $('.x').onclick=()=>modal.close();modal.addEventListener('close',()=>document.body.classList.remove('reading'));
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
 $('.prev').onclick=()=>read(pi-1);$('.next').onclick=()=>read(pi+1);
