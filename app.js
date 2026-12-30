@@ -1,4 +1,16 @@
 'use strict';
+// 旧版页面重新取得脚本时，切换到内嵌颁奖词的年册。
+const oldEntry=document.querySelector('#people .downloads>a');
+if(oldEntry){
+  oldEntry.remove();
+  if(location.protocol==='https:' && !document.querySelector('#roll')){
+    const latest=new URL(location.href);
+    if(latest.searchParams.get('v')!=='3'){
+      latest.searchParams.set('v','3');
+      location.replace(latest.href);
+    }
+  }
+}
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const menu=$('.menu');
 function showMenu(on){menu.setAttribute('aria-expanded',on);$('nav').classList.toggle('open',on);menu.setAttribute('aria-label',on?'关闭目录':'展开目录')}
