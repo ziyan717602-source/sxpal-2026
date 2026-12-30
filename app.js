@@ -1,14 +1,13 @@
 'use strict';
-// 旧版页面重新取得脚本时，切换到内嵌颁奖词的年册。
+// 兼容仍缓存着旧目录或下载按钮的入口。
 const oldEntry=document.querySelector('#people .downloads>a');
-if(oldEntry){
-  oldEntry.remove();
-  if(location.protocol==='https:' && !document.querySelector('#roll')){
-    const latest=new URL(location.href);
-    if(latest.searchParams.get('v')!=='3'){
-      latest.searchParams.set('v','3');
-      location.replace(latest.href);
-    }
+const oldPoster=document.querySelector('#honor-05 img[src="art/poster05.webp"]');
+if(oldEntry) oldEntry.remove();
+if(location.protocol==='https:' && (oldPoster || (oldEntry && !document.querySelector('#roll')))){
+  const latest=new URL(location.href);
+  if(latest.searchParams.get('v')!=='4'){
+    latest.searchParams.set('v','4');
+    location.replace(latest.href);
   }
 }
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -50,7 +49,7 @@ ask(0);
 const modal=$('#reader'),poster=$('.spread img');let pi=0;
 function read(i){
  pi=(i+11)%11;const no=String(pi).padStart(2,'0');
- const path=pi?$('#honor-'+no+' img').src:'art/poster00.webp';
+ const path=pi?$('#honor-'+no+' img').src:'art/poster00-g.webp';
  $('#pn').textContent=pi?$('#who-'+no).textContent:'年度十大人物';
  poster.src=path;poster.alt=$('#pn').textContent+' · 海报';
  $('.pager a').href=pi?'#honor-'+no:'#roll';
